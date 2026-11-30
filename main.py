@@ -19,17 +19,20 @@ COMMON_PASSWORDS = os.path.join(
 
 def load_most_common_passwords(path):
     passwords = set()
+
     if not os.path.exists(path):
-    print(f"{SARI}Uyari: Sifre listesi bulunamadi.")
-    print(f"Yaygin sifre kontrolu yapilamayacak.{SIFIRLA}")
-    return passwords
+        print(f"{SARI}Uyari: Sifre listesi bulunamadi.")
+        print(f"Yaygin sifre kontrolu yapilamayacak.{SIFIRLA}")
+        return passwords
 
     with open(path, "r", encoding="utf-8", errors="ignore") as f:
         for line in f:
             password = line.strip().lower()
             if password:
                 passwords.add(password)
+
     return passwords
+
 
 
 most_common_passwords = load_most_common_passwords(COMMON_PASSWORDS)
