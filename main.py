@@ -39,8 +39,25 @@ most_common_passwords = load_most_common_passwords(COMMON_PASSWORDS)
 
 
 def generate_password(length=12):
+    if length < 12:
+        raise ValueError("Sifre en az 12 karakter olmalidir.")
+
+    password = [
+        secrets.choice(string.ascii_lowercase),
+        secrets.choice(string.ascii_uppercase),
+        secrets.choice(string.digits),
+        secrets.choice(string.punctuation)
+    ]
+
     pool = string.ascii_letters + string.digits + string.punctuation
-    return "".join(secrets.choice(pool) for _ in range(length))
+
+    for _ in range(length - 4):
+        password.append(secrets.choice(pool))
+
+    secrets.SystemRandom().shuffle(password)
+
+    return "".join(password)
+
 
 
 def check_strength(user_password):
@@ -136,9 +153,10 @@ def main():
 
         elif Islem == '2':
             password_length = input('Sifrenin Uzunlugu Kac Olsun?: ')
-            if not password_length.isdigit() or int(password_length) <= 0:
-                print(f'{SARI}Lutfen gecerli pozitif bir sayi giriniz!{SIFIRLA}\n')
+            if not password_length.isdecimal() or int(password_length) < 12:
+                print(f'{SARI}Lutfen 12 veya daha buyuk bir sayi giriniz!{SIFIRLA}\n')
                 continue
+
             password_length = int(password_length)
             generated_password = generate_password(password_length)
             print(f'Rasgele Sifreniz:  {MAVI}{generated_password}{SIFIRLA}')
