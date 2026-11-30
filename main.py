@@ -1,6 +1,7 @@
 import os
 import secrets
 import string
+import getpass
 
 # Renk kodları
 YESIL = "\033[92m"
@@ -68,7 +69,7 @@ def main():
         Islem = input()
         if Islem == '1':
             print(f'{KIRMIZI}Sifre Kontrolu Secildi Lutfen Sifreyi Giriniz{SIFIRLA}: ')
-            user_password = input()
+            user_password = getpass.getpass("Sifre: ")
             checked_strength = check_strength(user_password)
             if checked_strength == 'common_password':
                 print(f'{SARI}Bu sifre en cok kullanilanlar listesinde.{SIFIRLA}')
