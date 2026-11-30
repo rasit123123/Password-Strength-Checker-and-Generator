@@ -20,18 +20,23 @@ COMMON_PASSWORDS = os.path.join(
 def load_most_common_passwords(path):
     passwords = set()
 
-    if not os.path.exists(path):
-        print(f"{SARI}Uyari: Sifre listesi bulunamadi.")
-        print(f"Yaygin sifre kontrolu yapilamayacak.{SIFIRLA}")
-        return passwords
+    try:
+        with open(path, "r", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                password = line.strip().lower()
+                if password:
+                    passwords.add(password)
 
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        for line in f:
-            password = line.strip().lower()
-            if password:
-                passwords.add(password)
+    except FileNotFoundError:
+        print(f"{SARI}Uyari: Sifre listesi bulunamadi.{SIFIRLA}")
+        print("Yaygin sifre kontrolu yapilamayacak.")
+
+    except OSError:
+        print(f"{KIRMIZI}Sifre listesi okunamadi.{SIFIRLA}")
+        print("Yaygin sifre kontrolu yapilamayacak.")
 
     return passwords
+
 
 
 
@@ -152,14 +157,20 @@ def main():
 
 
         elif Islem == '2':
-            password_length = input('Sifrenin Uzunlugu Kac Olsun?: ')
-            if not password_length.isdecimal() or int(password_length) < 12:
-                print(f'{SARI}Lutfen 12 veya daha buyuk bir sayi giriniz!{SIFIRLA}\n')
-                continue
+            try:
+                password_length = int(input(
+                    'Sifrenin Uzunlugu Kac Olsun?: '
+                ))
 
-            password_length = int(password_length)
-            generated_password = generate_password(password_length)
-            print(f'Rasgele Sifreniz:  {MAVI}{generated_password}{SIFIRLA}')
+                if not 12 <= password_length <= 128:
+                    raise ValueError
+
+                generated_password = generate_password(password_length)
+
+                print(f'Rasgele Sifreniz: {MAVI}{generated_password}{SIFIRLA}')
+
+            except ValueError:
+                print(f'{SARI}Lutfen 12 ile 128 arasinda bir tam sayi giriniz!{SIFIRLA}')
 
         elif Islem == '3':
             print('Cikis Yapiliyor...')
