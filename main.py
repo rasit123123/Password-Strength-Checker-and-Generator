@@ -10,14 +10,18 @@ MAVI = "\033[94m"
 SIFIRLA = "\033[0m"
 
 
-COMMON_PASSWORDS = "100k-most-used-passwords-NCSC.txt"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+COMMON_PASSWORDS = os.path.join(
+    BASE_DIR, "100k-most-used-passwords-NCSC.txt"
+)
 
 
 def load_most_common_passwords(path):
     passwords = set()
     if not os.path.exists(path):
-        print("yukleme yapilamadi")
-        return passwords
+    print(f"{SARI}Uyari: Sifre listesi bulunamadi.")
+    print(f"Yaygin sifre kontrolu yapilamayacak.{SIFIRLA}")
+    return passwords
 
     with open(path, "r", encoding="utf-8", errors="ignore") as f:
         for line in f:
