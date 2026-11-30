@@ -65,6 +65,19 @@ def check_strength(user_password):
 
     return [has_lowercase_letters, has_uppercase_letters, has_digits, has_special_characters, long_enough]
 
+def calculate_score(checked_strength):
+    score = sum(checked_strength) * 20
+
+    if score <= 40:
+        level = "Zayif"
+    elif score <= 60:
+        level = "Orta"
+    elif score <= 80:
+        level = "Guclu"
+    else:
+        level = "Cok Guclu"
+
+    return score, level
 
 def main():
     while 1:
@@ -85,6 +98,9 @@ def main():
             print(f"Rakam:             {'✅' if has_digits else '❌'}")
             print(f"Özel Karakter:     {'✅' if has_special_characters else '❌'}")
             print(f"Yeterince uzun mu?:{'✅' if long_enough else '❌'}\n")
+            score, level = calculate_score(checked_strength)
+            print(f"Sifre Puani: {score}/100")
+            print(f"Sifre Seviyesi: {level}\n")
 
         elif Islem == '2':
             password_length = input('Sifrenin Uzunlugu Kac Olsun?: ')
