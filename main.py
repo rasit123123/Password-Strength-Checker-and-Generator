@@ -78,6 +78,26 @@ def calculate_score(checked_strength):
         level = "Cok Guclu"
 
     return score, level
+    
+def get_suggestions(checked_strength):
+    suggestions = []
+
+    if not checked_strength[0]:
+        suggestions.append("Kucuk harf ekleyin.")
+
+    if not checked_strength[1]:
+        suggestions.append("Buyuk harf ekleyin.")
+
+    if not checked_strength[2]:
+        suggestions.append("Rakam ekleyin.")
+
+    if not checked_strength[3]:
+        suggestions.append("Ozel karakter ekleyin.")
+
+    if not checked_strength[4]:
+        suggestions.append("Sifrenizi en az 12 karakter yapin.")
+
+    return suggestions
 
 def main():
     while 1:
@@ -101,6 +121,18 @@ def main():
             score, level = calculate_score(checked_strength)
             print(f"Sifre Puani: {score}/100")
             print(f"Sifre Seviyesi: {level}\n")
+            suggestions = get_suggestions(checked_strength)
+
+            if suggestions:
+                print(f"{SARI}Sifre Iyilestirme Onerileri:{SIFIRLA}")
+
+                for suggestion in suggestions:
+                    print(f"- {suggestion}")
+            else:
+                print(f"{YESIL}Sifreniz tum kriterleri karsiliyor.{SIFIRLA}")
+
+            print()
+
 
         elif Islem == '2':
             password_length = input('Sifrenin Uzunlugu Kac Olsun?: ')
